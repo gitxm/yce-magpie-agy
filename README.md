@@ -239,9 +239,9 @@ Claude Code 交互主会话用的是另一句身份，所以「主会话能跑 B
 不会再当成模型回复显示在客户端里。agy 自己的错误横幅只在**本轮真的结束**时才算失败：
 模型在回复里引用这行（代码块、引用、解释）不会再把整轮回复截断。
 
-## 自动跟随上游
+## 手动跟进上游
 
-上游 `magpie-community/plugins` 的 `packages/agy-cli` 没有停更。本仓用一个脚本跟进：
+上游 `magpie-community/plugins` 的 `packages/agy-cli` 如有更新，可按需手动检查或合并（自动同步已关闭）：
 
 ```sh
 npm run sync:upstream:check   # 只读：报告上游新提交、新版本、待合并文件
@@ -252,8 +252,7 @@ npm run sync:upstream         # 合并：三方合并进本仓，冲突文件会
 - 合并时自动把上游的 `agy-cli` provider ID、包名改回 `yce-magpie-agy`，所以不会冲掉本仓标识。
 - `accounts.mjs` 多账号切号、`extraWords`、中繁本地化、SQLite `gen_metadata` 计费这些本仓独有
   文件不会被上游覆盖（`package.json`、README、NOTICE 也在跳过清单里，人工维护）。
-- GitHub Actions（`.github/workflows/upstream-sync.yml`）每天检查一次，有新提交就开/更新
-  `upstream-sync` 标签的 Issue，不会自动改代码。
+- GitHub Actions（`.github/workflows/upstream-sync.yml`）已关闭定时触发并在仓库侧禁用，不再自动检查或开 Issue。
 
 
 ## 多账号自动切号
